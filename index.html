@@ -321,44 +321,58 @@
 </section>
 
 
-<section class="guestbook">
+<section class="guestbook" id="guestbook">
   <p class="guestbook-label">GUESTBOOK</p>
   <h2>축하의 마음을 남겨주세요</h2>
   <p class="guestbook-text">
     두 사람의 새로운 시작을 위한<br>
     따뜻한 한마디를 남겨주세요.
   </p>
-  <div class="guestbook-form">
-    <input
-      type="text"
-      id="guestName"
-      maxlength="20"
-      placeholder="이름">
-    <textarea
-      id="guestMessage"
-      maxlength="300"
-      rows="2"
-      placeholder="축하 메시지를 남겨주세요."></textarea>
-    <button
-      type="button"
-      id="guestSubmitButton">
-      마음 남기기
+
+  <!-- 비로그인 시 보이는 구글 로그인 영역 -->
+  <div id="guestLoginBox" class="guestbook-login-box">
+    <button type="button" id="googleLoginButton" class="google-login-button">
+      <svg class="google-icon" viewBox="0 0 24 24" width="18" height="18">
+        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+      </svg>
+      Google 계정으로 로그인 후 작성하기
     </button>
+    <p class="guestbook-login-guide">
+      소중한 축하 메시지 보호를 위해 구글 로그인이 필요합니다.
+    </p>
   </div>
-  <div
-    id="guestbookList"
-    class="guestbook-list">
+
+  <!-- 로그인 완료 시 보이는 작성 폼 영역 -->
+  <div id="guestWriteBox" style="display: none;">
+    <div class="guestbook-user-bar">
+      <span id="loggedInUserText"></span>
+      <button type="button" id="googleLogoutButton" class="google-logout-button">로그아웃</button>
+    </div>
+
+    <div class="guestbook-form">
+      <input
+        type="text"
+        id="guestName"
+        maxlength="20"
+        placeholder="이름">
+      <textarea
+        id="guestMessage"
+        maxlength="300"
+        rows="2"
+        placeholder="축하 메시지를 남겨주세요."></textarea>
+      <button
+        type="button"
+        id="guestSubmitButton">
+        마음 남기기
+      </button>
+    </div>
   </div>
-   <div
-    id="guestbookPagination"
-    class="guestbook-pagination">
-   </div>
 
-
-
-
-
-  
+  <div id="guestbookList" class="guestbook-list"></div>
+  <div id="guestbookPagination" class="guestbook-pagination"></div>
 </section>
   
 
