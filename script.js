@@ -321,7 +321,6 @@ pigEaster.addEventListener("click", function() {
 
 
 
-
 // =========================
 // D-DAY
 // =========================
@@ -332,16 +331,21 @@ const today = new Date();
 today.setHours(0, 0, 0, 0);
 
 const diffTime = weddingDate - today;
-const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
 
 const ddayNumber = document.getElementById("ddayNumber");
+const ddayText = document.querySelector(".dday-text");
 
 if (diffDays > 0) {
   ddayNumber.textContent = "D-" + diffDays;
 } else if (diffDays === 0) {
   ddayNumber.textContent = "D-DAY";
+  if (ddayText) ddayText.textContent = "오늘은 성우 ♥ 원경의 결혼식";
 } else {
-  ddayNumber.textContent = "♥";}
+  const passedDays = Math.abs(diffDays);
+  ddayNumber.textContent = "D+" + passedDays;
+  if (ddayText) ddayText.textContent = "성우 ♥ 원경 결혼한 지";
+}
 
 
 
